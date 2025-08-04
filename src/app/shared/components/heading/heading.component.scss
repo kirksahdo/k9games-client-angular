@@ -1,0 +1,43 @@
+.heading {
+  display: flex;
+  flex-direction: column;
+
+  span {
+    display: inline-block;
+    width: 40%;
+    height: 0.5rem;
+  }
+
+  &.bar-horizontal {
+    border-left: 0.5rem solid;
+    padding-left: var(--spacing-xxs);
+  }
+
+  &.color-primary {
+    border-color: var(--color-primary);
+    span {
+      background-color: var(--color-primary);
+    }
+  }
+
+  &.color-secondary {
+    border-color: var(--color-secondary);
+    span {
+      background-color: var(--color-secondary);
+    }
+  }
+
+  & > h1 {
+    font-weight: var(--font-weight-bold);
+    color: var(--color-black);
+    user-select: none;
+  }
+
+  &.size-normal > h1 {
+    font-size: var(--font-size-base);
+  }
+
+  &.size-large > h1 {
+    font-size: var(--font-size-lg);
+  }
+}
