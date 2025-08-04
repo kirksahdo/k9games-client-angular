@@ -1,0 +1,19 @@
+<div class="input-component">
+  <div class="input-container" [ngClass]="{ 'has-error': !!errorMessage() }">
+    <ng-content class="icon"> </ng-content>
+    <input
+      id="input"
+      [type]="type()"
+      [placeholder]="placeholder()"
+      [disabled]="isDisabled"
+      [(ngModel)]="value"
+      (ngModelChange)="onChange($event)"
+      (blur)="onTouched()"
+    />
+  </div>
+  @if (errorMessage()) {
+  <div class="error-message">
+    {{ errorMessage() }}
+  </div>
+  }
+</div>
