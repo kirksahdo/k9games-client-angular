@@ -1,0 +1,39 @@
+<form class="register" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+  <app-heading class="heading" color="secondary"> Criar Conta </app-heading>
+  <app-input
+    type="text"
+    formControlName="name"
+    placeholder="Name"
+    [errorMessage]="errorMessages().name"
+  >
+    <mat-icon>account_circle</mat-icon>
+  </app-input>
+  <app-input
+    type="email"
+    formControlName="email"
+    placeholder="Email"
+    [errorMessage]="errorMessages().email"
+  >
+    <mat-icon>email</mat-icon>
+  </app-input>
+  <app-input
+    type="text"
+    formControlName="password"
+    placeholder="Password"
+    [errorMessage]="errorMessages().password"
+  >
+    <mat-icon>lock</mat-icon>
+  </app-input>
+  <app-input
+    type="text"
+    formControlName="confirmPassword"
+    placeholder="Confirm Password"
+    [errorMessage]="errorMessages().confirmPassword"
+  >
+    <mat-icon>lock</mat-icon>
+  </app-input>
+  <app-button class="button" type="submit" [fullWidth]="true" size="large">
+    Registrar
+  </app-button>
+  <p>Já tem uma conta? <a routerLink="/login">Entrar</a></p>
+</form>

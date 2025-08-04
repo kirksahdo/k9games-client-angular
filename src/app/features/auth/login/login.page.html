@@ -1,0 +1,24 @@
+<form class="login" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+  <app-heading class="heading" color="secondary"> Login </app-heading>
+
+  <app-input
+    type="email"
+    formControlName="email"
+    placeholder="Email"
+    [errorMessage]="errorMessages().email"
+  >
+    <mat-icon>email</mat-icon>
+  </app-input>
+  <app-input
+    type="text"
+    formControlName="password"
+    placeholder="Password"
+    [errorMessage]="errorMessages().password"
+  >
+    <mat-icon>lock</mat-icon>
+  </app-input>
+  <app-button class="button" type="submit" [fullWidth]="true" size="large">
+    LOGIN
+  </app-button>
+  <p>You don't have an account yet? <a routerLink="/register">Register</a></p>
+</form>

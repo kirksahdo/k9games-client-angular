@@ -1,0 +1,30 @@
+.register {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  .heading {
+    margin-bottom: var(--spacing-xs);
+  }
+
+  app-input {
+    margin-bottom: var(--spacing-xxs);
+  }
+
+  .button {
+    margin-top: var(--spacing-xs);
+  }
+
+  & > p {
+    user-select: none;
+    font-size: var(--font-size-xs);
+    color: var(--color-black);
+    text-align: center;
+    margin-top: var(--spacing-xs);
+    a {
+      color: var(--color-secondary);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  }
+}
