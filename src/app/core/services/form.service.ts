@@ -41,11 +41,8 @@ export class FormService {
   }
 
   isFormInvalid(): boolean {
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
-      this.updateErrorMessages();
-      return true;
-    }
-    return false;
+    this.form.markAllAsTouched();
+    this.updateErrorMessages();
+    return this.form.invalid;
   }
 }
