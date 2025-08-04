@@ -1,13 +1,5 @@
-import {
-  validationMessages,
-  ValidationMessagesType,
-} from '../../../shared/utils/validation-messages';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  signal,
-} from '@angular/core';
+import { validationMessages } from '../../../shared/utils/validation-messages';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import {
   ReactiveFormsModule,
   FormGroup,
@@ -20,6 +12,7 @@ import { InputComponent } from '../../../shared/components/input/input.component
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { FormService } from '../../../core/services/form.service';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -38,6 +31,7 @@ import { FormService } from '../../../core/services/form.service';
 })
 export class LoginPage {
   private formService = inject(FormService);
+  private authService = inject(AuthService);
 
   validationMessages = validationMessages;
 
@@ -53,7 +47,12 @@ export class LoginPage {
   }
 
   onSubmit() {
-    this.formService.isFormInvalid();
+    if (this.formService.isFormInvalid()) {
+      return;
+    }
+
+    const { email, password } = this.loginForm.value;
+    if (email && password) this.authService.login(email!, password!);
   }
 
   get f() {
