@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { LoadingService } from '../../../core/services/loading.service';
 
 @Component({
   selector: 'app-loading',
@@ -6,4 +7,6 @@ import { Component } from '@angular/core';
   templateUrl: './loading.component.html',
   styleUrl: './loading.component.scss',
 })
-export class LoadingComponent {}
+export class LoadingComponent {
+  loadingService = inject(LoadingService);
+}

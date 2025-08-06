@@ -65,6 +65,7 @@
   --z-overlay: 30;
   --z-modal: 40;
   --z-top: 50;
+  --z-loading: 100;
 
   /* Border Radius */
   --border-radius-xxs: 0.125rem;
