@@ -13,6 +13,7 @@ import { CartService } from '../../../core/services/cart.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { ListItemComponent } from '../list-item/list-item.component';
 import { RouterLink } from '@angular/router';
+import { LoadingService } from '../../../core/services/loading.service';
 
 @Component({
   selector: 'app-navbar',
@@ -23,6 +24,7 @@ import { RouterLink } from '@angular/router';
 })
 export class NavbarComponent {
   private readonly authService = inject(AuthService);
+  private readonly loadingService = inject(LoadingService);
 
   logout() {
     this.authService.logout();
