@@ -1,0 +1,28 @@
+<nav class="navbar">
+  <div class="left-section">
+    <a routerLink="/" class="logo">K9 Games</a>
+    <ul class="nav-items">
+      <app-list-item routerLink="/">Home</app-list-item>
+      <app-list-item routerLink="/explore">Explore</app-list-item>
+    </ul>
+  </div>
+
+  <div class="right-section">
+    <ul class="nav-items">
+      <app-list-item routerLink="/search"
+        ><mat-icon>search</mat-icon></app-list-item
+      >
+      <app-list-item class="cart-icon" routerLink="/cart"
+        ><mat-icon>shopping_cart</mat-icon>
+        <span class="badge">3</span>
+      </app-list-item>
+      <app-list-item class="profile-icon" routerLink="/profile">
+        <mat-icon>person</mat-icon>
+        <span> User</span>
+      </app-list-item>
+      <app-list-item (click)="logout()">
+        <mat-icon>logout</mat-icon>
+      </app-list-item>
+    </ul>
+  </div>
+</nav>
