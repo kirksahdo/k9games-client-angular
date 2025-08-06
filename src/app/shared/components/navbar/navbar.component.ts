@@ -23,8 +23,7 @@ import { LoadingService } from '../../../core/services/loading.service';
   imports: [MatIconModule, ListItemComponent, RouterLink],
 })
 export class NavbarComponent {
-  private readonly authService = inject(AuthService);
-  private readonly loadingService = inject(LoadingService);
+  authService = inject(AuthService);
 
   logout() {
     this.authService.logout();

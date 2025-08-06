@@ -18,7 +18,7 @@
       </app-list-item>
       <app-list-item class="profile-icon" routerLink="/profile">
         <mat-icon>person</mat-icon>
-        <span> User</span>
+        <span> {{ authService.currentUser()?.username || "Guest" }} </span>
       </app-list-item>
       <app-list-item (click)="logout()">
         <mat-icon>logout</mat-icon>
