@@ -10,6 +10,7 @@
     color: var(--color-white);
     font-weight: var(--font-weight-medium);
     position: relative;
+    padding-bottom: 4px;
 
     &::after {
       content: "";
@@ -20,11 +21,9 @@
       height: 2px;
       background-color: var(--color-primary);
 
-      // 1. Estado inicial: encolhido no centro
       transform: scaleX(0);
-      transform-origin: center; // Garante que a escala aconteça a partir do meio
+      transform-origin: center;
 
-      // 2. Anima a transição suavemente
       transition: transform 0.3s ease-in-out;
     }
 

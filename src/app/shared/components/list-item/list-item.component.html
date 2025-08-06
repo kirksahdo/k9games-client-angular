@@ -1,5 +1,15 @@
 <li class="list-item">
-  <a [routerLink]="routerLink()" (click)="onClick()" [class.active]="isActive()"
-    ><ng-content></ng-content>
+  @if (onClick()) {
+  <button (click)="onClick()">
+    <ng-content></ng-content>
+  </button>
+  } @else {
+  <a
+    [routerLink]="routerLink()"
+    routerLinkActive="active"
+    [routerLinkActiveOptions]="{ exact: true }"
+  >
+    <ng-content></ng-content>
   </a>
+  }
 </li>
