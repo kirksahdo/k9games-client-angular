@@ -83,6 +83,16 @@ export class AuthService {
   }
 
   logout(): void {
-    this._isLoggedIn.set(false);
+    this.http
+      .delete(`${this.apiUrl}/auth/local`, { withCredentials: true })
+      .subscribe({
+        next: () => {
+          this.currentUser.set(null);
+          this.routerService.navigate(['/login']);
+        },
+        error: (error) => {
+          console.error('Logout failed:', error);
+        },
+      });
   }
 }
