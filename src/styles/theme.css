@@ -40,6 +40,7 @@
   --font-weight-bold: 600;
 
   /* Typography sizes */
+  --font-size-xxxs: 0.5rem;
   --font-size-xxs: 0.75rem;
   --font-size-xs: 0.875rem;
   --font-size-sm: 1rem;
