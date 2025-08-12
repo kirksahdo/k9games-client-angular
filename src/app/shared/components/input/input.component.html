@@ -1,5 +1,11 @@
 <div class="input-component">
-  <div class="input-container" [ngClass]="{ 'has-error': !!errorMessage() }">
+  <div
+    class="input-container"
+    [ngClass]="{
+      'has-error': !!errorMessage(),
+      'search-mode': mode() === 'search'
+    }"
+  >
     <ng-content class="icon"> </ng-content>
     <input
       id="input"
@@ -10,6 +16,7 @@
       (ngModelChange)="onChange($event)"
       (blur)="onTouched()"
     />
+    <ng-content slot="end-icon" class="icon"> </ng-content>
   </div>
   @if (errorMessage()) {
   <div class="error-message">

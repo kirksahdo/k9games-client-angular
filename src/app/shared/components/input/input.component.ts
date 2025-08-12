@@ -20,4 +20,5 @@ export class InputComponent extends BaseControlValueAccessor<string> {
   placeholder = input<string>();
   type = input.required<HTMLInputElement['type']>();
   errorMessage = input<string>('');
+  mode = input<'default' | 'search'>('default');
 }
