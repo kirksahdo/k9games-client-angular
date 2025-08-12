@@ -38,3 +38,12 @@
 .btn-full-width {
   width: 100%;
 }
+
+.auto {
+  cursor: pointer;
+  border: none;
+  display: flex;
+  background: none;
+  align-items: center;
+  justify-content: center;
+}

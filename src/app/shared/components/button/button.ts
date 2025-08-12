@@ -8,11 +8,15 @@ import { NgClass } from '@angular/common';
   styleUrl: './button.scss',
 })
 export class ButtonComponent {
-  size = input<'small' | 'medium' | 'large'>('medium');
+  size = input<'small' | 'medium' | 'large' | 'auto'>('medium');
   type = input<HTMLButtonElement['type']>('button');
   fullWidth = input<boolean>(false);
 
   buttonClasses = computed(() => {
+    if (this.size() === 'auto') {
+      return { auto: true };
+    }
+
     return {
       btn: true,
       ['btn-' + this.size()]: true,
