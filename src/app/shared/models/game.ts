@@ -4,8 +4,8 @@ export interface GameSearchParams {
   developers?: string[];
   publishers?: string[];
   platforms?: string[];
-  minPrice?: number;
-  maxPrice?: number;
+  minPrice?: string;
+  maxPrice?: string;
   sortBy?: string;
   sortOrder?: 'asc' | 'desc';
   page?: number;
@@ -100,8 +100,15 @@ export interface GameResponse {
 }
 
 export interface FilterOption {
-  attributes: {
-    name: string;
-    slug: string;
+  id: number;
+  name: string;
+  slug: string;
+}
+
+export interface GetFiltersResponse {
+  data: {
+    categories: FilterOption[];
+    platforms: FilterOption[];
+    publishers: FilterOption[];
   };
 }
