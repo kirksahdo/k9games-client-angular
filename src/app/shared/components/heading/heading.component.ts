@@ -10,12 +10,14 @@ import { Component, computed, input } from '@angular/core';
 export class HeadingComponent {
   bar = input<'vertical' | 'horizontal'>('horizontal');
   color = input<'primary' | 'secondary'>('primary');
-  size = input<'normal' | 'large'>('normal');
+  labelColor = input<'black' | 'white'>('black');
+  size = input<'normal' | 'large' | 'small'>('normal');
 
   headingClasses = computed(() => ({
     heading: true,
     'bar-horizontal': this.bar() === 'horizontal',
     ['color-' + this.color()]: true,
     ['size-' + this.size()]: true,
+    ['label-' + this.labelColor()]: true,
   }));
 }

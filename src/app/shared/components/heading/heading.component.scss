@@ -1,6 +1,7 @@
 .heading {
   display: flex;
   flex-direction: column;
+  width: fit-content;
 
   span {
     display: inline-block;
@@ -20,6 +21,11 @@
     }
   }
 
+  & > h1 {
+    font-weight: var(--font-weight-bold);
+    user-select: none;
+  }
+
   &.color-secondary {
     border-color: var(--color-secondary);
     span {
@@ -27,10 +33,12 @@
     }
   }
 
-  & > h1 {
-    font-weight: var(--font-weight-bold);
+  &.label-black > h1 {
     color: var(--color-black);
-    user-select: none;
+  }
+
+  &.label-white > h1 {
+    color: var(--color-white);
   }
 
   &.size-normal > h1 {
@@ -39,5 +47,10 @@
 
   &.size-large > h1 {
     font-size: var(--font-size-lg);
+  }
+
+  &.size-small > h1 {
+    font-size: var(--font-size-smm);
+    font-weight: var(--font-weight-medium);
   }
 }
