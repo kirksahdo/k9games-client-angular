@@ -21,6 +21,7 @@
   --color-gray: #8f8f8f;
   --color-gray-medium: #bbb;
   --color-gray-dark: #2e2f42;
+  --color-gray-darker: #2b2c34;
   --color-accent: #ff5f5f;
   --color-bg-main-transparent: rgba(3, 5, 23, 0.85);
 
@@ -45,6 +46,7 @@
   --font-size-xxs: 0.75rem;
   --font-size-xs: 0.875rem;
   --font-size-sm: 1rem;
+  --font-size-smm: 1.125rem;
   --font-size-base: 1.375rem;
   --font-size-md: 1.625rem;
   --font-size-lg: 1.75rem;
