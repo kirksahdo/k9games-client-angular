@@ -4,6 +4,7 @@ import { Injectable, inject } from '@angular/core';
 import {
   GameSearchParams,
   GamesResponse,
+  GetFiltersResponse,
   SearchGameResponse,
 } from '../../shared/models/game';
 
@@ -15,7 +16,6 @@ export class GameService {
 
   private apiUrl = 'http://localhost:1337/api';
 
-  // Fetch game data from the server
   getGameData(gameId: string): Promise<any> {
     return this._http.get(`${this.apiUrl}/games/${gameId}`).toPromise();
   }
@@ -25,6 +25,14 @@ export class GameService {
       this._http.get<SearchGameResponse>(`${this.apiUrl}/games`, {
         withCredentials: true,
         params: { ...params },
+      })
+    );
+  }
+
+  async getFilters(): Promise<GetFiltersResponse> {
+    return await lastValueFrom(
+      this._http.get<GetFiltersResponse>(`${this.apiUrl}/games/filters`, {
+        withCredentials: true,
       })
     );
   }
