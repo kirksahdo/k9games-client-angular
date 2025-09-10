@@ -8,14 +8,14 @@
       }"
   >
     <input
-      id="checkbox-input"
+      [id]="`${label()}-checkbox`"
       type="checkbox"
       [disabled]="isDisabled"
       [checked]="!!value"
       (change)="onCheckboxChange($event)"
       (blur)="onTouched()"
     />
-    <label for="checkbox-input" class="checkbox-label">
+    <label [for]="`${label()}-checkbox`" class="checkbox-label">
       {{ label() }}
     </label>
   </div>
