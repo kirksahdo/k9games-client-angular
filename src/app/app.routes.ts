@@ -42,7 +42,7 @@ export const routes: Routes = [
       {
         path: 'account',
         loadComponent: () =>
-          import('./features/account/account.page').then((m) => m.AccountPage),
+          import('./features/cart/cart.page').then((m) => m.CartPage),
       },
     ],
   },
