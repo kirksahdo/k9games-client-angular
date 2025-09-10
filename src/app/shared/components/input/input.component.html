@@ -1,4 +1,48 @@
 <div class="input-component">
+  @if (type() === 'checkbox') {
+  <!-- Layout para checkbox -->
+  <div
+    class="checkbox-container"
+    [ngClass]="{
+        'has-error': !!errorMessage(),
+      }"
+  >
+    <input
+      id="checkbox-input"
+      type="checkbox"
+      [disabled]="isDisabled"
+      [checked]="!!value"
+      (change)="onCheckboxChange($event)"
+      (blur)="onTouched()"
+    />
+    <label for="checkbox-input" class="checkbox-label">
+      {{ label() }}
+    </label>
+  </div>
+  } @else if (type() === 'radio') {
+  <!-- Layout para radio button -->
+  <div
+    class="radio-container"
+    [ngClass]="{
+        'has-error': !!errorMessage(),
+      }"
+  >
+    <input
+      [id]="radioId()"
+      type="radio"
+      [name]="name()"
+      [value]="radioValue()"
+      [disabled]="isDisabled"
+      [checked]="value === radioValue()"
+      (change)="onRadioChange($event)"
+      (blur)="onTouched()"
+    />
+    <label [for]="radioId()" class="radio-label">
+      {{ label() }}
+    </label>
+  </div>
+  } @else {
+  <!-- Layout padrão para outros tipos de input -->
   <div
     class="input-container"
     [ngClass]="{
@@ -18,7 +62,7 @@
     />
     <ng-content slot="end-icon" class="icon"> </ng-content>
   </div>
-  @if (errorMessage()) {
+  } @if (errorMessage()) {
   <div class="error-message">
     {{ errorMessage() }}
   </div>

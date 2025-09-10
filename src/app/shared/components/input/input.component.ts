@@ -16,9 +16,25 @@ import { NgClass } from '@angular/common';
     },
   ],
 })
-export class InputComponent extends BaseControlValueAccessor<string> {
+export class InputComponent extends BaseControlValueAccessor<string | boolean> {
   placeholder = input<string>();
   type = input.required<HTMLInputElement['type']>();
   errorMessage = input<string>('');
   mode = input<'default' | 'search'>('default');
+  label = input<string>('');
+
+  // Propriedades específicas para radio button
+  name = input<string>('');
+  radioValue = input<string>('');
+  radioId = input<string>('');
+
+  onCheckboxChange(event: Event) {
+    const target = event.target as HTMLInputElement;
+    this.onChange(target.checked);
+  }
+
+  onRadioChange(event: Event) {
+    const target = event.target as HTMLInputElement;
+    this.onChange(target.value);
+  }
 }
