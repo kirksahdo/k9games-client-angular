@@ -15,14 +15,7 @@ import { RouterLink } from '@angular/router';
   template: `
     <a [routerLink]="['/game', slug()]" class="game-card">
       <figure>
-        <img
-          mat-card-image
-          ngOptimizedImage
-          [src]="image()"
-          [alt]="title()"
-          width="293"
-          height="137"
-        />
+        <img mat-card-image ngOptimizedImage [src]="image()" [alt]="title()" />
       </figure>
 
       <div class="game-info">
